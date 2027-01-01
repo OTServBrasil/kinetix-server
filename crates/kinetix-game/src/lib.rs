@@ -244,7 +244,7 @@ pub use team::{Team, TeamGoal, TeamMember, TeamOrder, TeamStatus};
 pub use tier::TierPower;
 pub use toll::Toll;
 pub use trial::Trial;
-pub use using::{Marks, Pointed, Trigger, UseOn, UseOrder};
+pub use using::{Marks, Pointed, Service, Trigger, UseOn, UseOrder};
 pub use visit::{InstanceGood, InstanceTime, InstanceView};
 pub use vocation::Vocation;
 pub use walk::{MAX_PATH, step_duration};

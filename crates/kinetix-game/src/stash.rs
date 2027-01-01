@@ -8,7 +8,7 @@ use kinetix_core::{Attributes, Spot};
 use kinetix_data::items::ItemType;
 
 use crate::{
-    Creature, CreatureId, GameEvent, MessageKind, Refusal, World,
+    Creature, CreatureId, GameEvent, MessageKind, Refusal, Service, Trigger, World,
     item::{ContainerId, FULL_STACK, Item, Place},
     moving::is_beside,
 };
@@ -195,7 +195,14 @@ impl World {
         let things = if stowed == 1 { "object" } else { "objects" };
         let text = format!("Stowed {stowed} {things}.");
         self.tell(id, MessageKind::Status, &text);
+        if stowed > 0 {
+            self.served(id, Service::Stow);
+        }
         Ok(())
+    }
+
+    pub(crate) fn served(&mut self, id: CreatureId, service: Service) {
+        self.triggers.push_back(Trigger::Served { id, service });
     }
 
     /// Every stowable pile inside a container, at any depth.
@@ -261,6 +268,7 @@ impl World {
             return Err(reason);
         }
         self.emit(GameEvent::StashShown { id });
+        self.served(id, Service::Unstow);
         Ok(())
     }
 
@@ -288,6 +296,9 @@ impl World {
             }
         }
         self.emit(GameEvent::StashShown { id });
+        if result.is_ok() {
+            self.served(id, Service::Unstow);
+        }
         result
     }
 }

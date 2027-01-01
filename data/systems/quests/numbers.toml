@@ -2559,6 +2559,11 @@ Pirates = 60872
 Eggs = 60873
 Heat = 60874
 Passage = 60875
+Reward = 60876
+Deposit = 60877
+Stow = 60878
+Unstow = 60879
+Withdraw = 60880
 
 [quests.BanutaSecretTunnel]
 DeeperBanutaShortcut = 51680

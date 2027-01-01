@@ -468,3 +468,68 @@ fn the_places_have_their_monsters() {
         assert!(found >= least, "{name}: {found}");
     }
 }
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_island_teaches_five_things() {
+    let mut game = settle_there(8);
+    let (complaints, _guard) = Complaints::listen();
+    let lessons = |game: &Game, now: [u8; 5]| {
+        let [reward, deposit, withdraw, stow, unstow] = now;
+        game.act(&format!(
+            "quest('Targuna.Reward', {reward}) quest('Targuna.Deposit', {deposit}) quest('Targuna.Withdraw', {withdraw}) quest('Targuna.Stow', {stow}) quest('Targuna.Unstow', {unstow})"
+        ));
+    };
+    lessons(&game, [1; 5]);
+    let rewards = common::content().join("systems/daily-reward/daily-reward.toml");
+    let rewards = std::fs::read_to_string(rewards).unwrap();
+    game.world.borrow_mut().rewards = kinetix_data::rewards::RewardRules::read(&rewards)
+        .unwrap()
+        .into();
+    let adrian = at(31_934, 31_913, 7);
+    // What is refused teaches nothing.
+    game.talk_to(adrian, &["deposit 100", "yes"]);
+    game.talk_to(adrian, &["withdraw 100", "yes"]);
+    lessons(&game, [1; 5]);
+    game.act("me:hand(3031, 100)");
+    game.talk_to(adrian, &["deposit 100", "yes"]);
+    lessons(&game, [1, 2, 1, 1, 1]);
+    game.talk_to(adrian, &["withdraw 40", "yes"]);
+    lessons(&game, [1, 2, 2, 1, 1]);
+    game.act("has(3031, 40)");
+
+    let locker = at(31_940, 31_898, 7);
+    let free = game.free_beside(locker).unwrap();
+    game.place(free);
+    let me = game.player;
+    assert!(game.world.borrow_mut().unstow(me, 3_031, 1).is_err());
+    game.act("me:hand(3582, 3)");
+    let bag = (Spot::Body(0), 0, 3_582);
+    let stow = |game: &Game| {
+        let done = game
+            .world
+            .borrow_mut()
+            .stow(me, bag, kinetix_game::Stow::Units(3));
+        game.engine.settle(game.now);
+        done
+    };
+    stow(&game).unwrap();
+    lessons(&game, [1, 2, 2, 2, 1]);
+    game.world.borrow_mut().unstow(me, 3_582, 1).unwrap();
+    game.engine.settle(game.now);
+    lessons(&game, [1, 2, 2, 2, 2]);
+    game.act("has(3582, 1)");
+
+    let shrine = at(31_946, 31_903, 7);
+    let free = game.free_beside(shrine).unwrap();
+    game.place(free);
+    game.use_at(shrine, 25_803, ITSELF);
+    game.world.borrow_mut().take_reward(me);
+    game.engine.settle(game.now);
+    lessons(&game, [2; 5]);
+    // Coming back begins nothing again.
+    game.place(at(32_310, 32_210, 6));
+    game.place(at(31_941, 31_925, 7));
+    lessons(&game, [2; 5]);
+    assert_eq!(complaints.take(), "");
+}

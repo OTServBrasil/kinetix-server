@@ -163,7 +163,7 @@ kinetix.hooks.set_quest = kinetix.hooks.quest
 local before = {}
 
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "room_choice", "attacked", "struck", "stepped", "sunk" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "served", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "room_choice", "attacked", "struck", "stepped", "sunk" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
 		if before[event] then
 			before[event](...)
@@ -960,6 +960,24 @@ end
 
 function before.daily_reward(player, day, streak)
 	each_of(rewards, "daily_reward", player, day, streak)
+end
+
+local services = { deposit = {}, withdraw = {}, stow = {}, unstow = {} }
+
+-- Runs once the bank or the stash has served a player, as in `run(player)`.
+-- `service` is "deposit" or "withdraw" for the bank, and "stow" or "unstow"
+-- for the stash.
+function on.served(service, run)
+	if not services[service] then
+		fail("on.served needs 'deposit', 'withdraw', 'stow' or 'unstow'")
+	elseif type(run) ~= "function" then
+		fail("on.served needs a function")
+	end
+	table.insert(services[service], kinetix.keep(run))
+end
+
+function before.served(player, service)
+	each_of(services[service], "served", player)
 end
 
 -- Runs as monsters with a name, or with one of several, die: { creature,

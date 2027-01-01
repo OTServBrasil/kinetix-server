@@ -3,7 +3,7 @@
 
 //! Coins a player carries and the balance in the bank.
 
-use crate::{Creature, CreatureId, GameEvent, Refusal, World};
+use crate::{Creature, CreatureId, GameEvent, Refusal, Service, World};
 
 /// Each coin and what it is worth, from the largest.
 pub(crate) const COINS: [(u16, u64); 3] = [(CRYSTAL, 10_000), (PLATINUM, 100), (GOLD, 1)];
@@ -116,6 +116,7 @@ impl World {
         // Change that found no room may have come in meanwhile.
         let extra = self.bank(id).saturating_sub(held);
         self.set_bank(id, balance.saturating_add(extra));
+        self.served(id, Service::Deposit);
         Ok(())
     }
 
@@ -138,7 +139,9 @@ impl World {
             return Err(Refusal::NotEnoughMoney);
         }
         self.give_all(id, &coins)?;
-        self.withdraw_from_bank(id, amount)
+        self.withdraw_from_bank(id, amount)?;
+        self.served(id, Service::Withdraw);
+        Ok(())
     }
 
     /// Gives gold in as few coins as possible. What the player cannot carry

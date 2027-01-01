@@ -8,6 +8,40 @@ local at = world.position
 
 local POFF, GREEN = "poff", "green magic"
 
+------------------------------------------- what the island teaches
+
+-- Who comes to the village for the first time has five small things to try.
+-- They may be done in any order.
+-- ASSUMED(15.40): that they begin on arrival, and that any bank, stash and
+-- shrine counts.
+local VILLAGE = world.region({ areas = {
+	{ 31900, 31855, 31985, 31940, 5 }, { 31900, 31855, 31985, 31940, 6 }, { 31900, 31855, 31985, 31940, 7 },
+} })
+
+VILLAGE:on_enter(function(creature)
+	if not creature:is_player() then
+		return
+	end
+	for _, lesson in pairs(targuna.LESSONS) do
+		if creature:quest(lesson) < 1 then
+			targuna.begin(creature, lesson)
+		end
+	end
+end)
+
+local function learned(what)
+	return function(player)
+		if player:quest(targuna.LESSONS[what]) == 1 then
+			player:set_quest(targuna.LESSONS[what], 2)
+		end
+	end
+end
+
+on.daily_reward(learned("reward"))
+for _, service in ipairs({ "deposit", "withdraw", "stow", "unstow" }) do
+	on.served(service, learned(service))
+end
+
 ---------------------------------------------------------- an ancient enemy
 
 hunts.advance({

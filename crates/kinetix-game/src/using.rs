@@ -43,6 +43,28 @@ pub enum UseOn {
     Creature(CreatureId),
 }
 
+/// What the bank and the stash do for a player.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Service {
+    Deposit,
+    Withdraw,
+    Stow,
+    Unstow,
+}
+
+impl Service {
+    /// What scripts call it.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Deposit => "deposit",
+            Self::Withdraw => "withdraw",
+            Self::Stow => "stow",
+            Self::Unstow => "unstow",
+        }
+    }
+}
+
 /// Something that happened and that scripts may answer to.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Trigger {
@@ -126,6 +148,11 @@ pub enum Trigger {
         id: CreatureId,
         day: usize,
         streak: u32,
+    },
+    /// A player was served by the bank or by the stash.
+    Served {
+        id: CreatureId,
+        service: Service,
     },
     /// A player discovered more of the map: the part and how many of its
     /// points were found, and how many areas it knows completely.

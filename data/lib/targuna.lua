@@ -9,6 +9,14 @@ local targuna = {
 	PIRATES = "Targuna.Pirates",
 	EGGS = "Targuna.Eggs",
 	HEAT = "Targuna.Heat", -- 1 let through the portal, 2 told of the Herald, 3 he fell, 4 thanked
+	-- What the island teaches: 1 to be done, 2 done.
+	LESSONS = {
+		reward = "Targuna.Reward",
+		deposit = "Targuna.Deposit",
+		stow = "Targuna.Stow",
+		unstow = "Targuna.Unstow",
+		withdraw = "Targuna.Withdraw",
+	},
 	PASSAGE = "Targuna.Passage", -- 1 once the ship takes it for good
 	PIRATES_WANTED = 20,
 	EGGS_WANTED = 10,

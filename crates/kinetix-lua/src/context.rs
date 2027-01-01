@@ -270,6 +270,9 @@ impl Context {
             Trigger::Rewarded { id, day, streak } => {
                 self.fire::<()>(lua, "daily_reward", (Who(id), day, streak));
             }
+            Trigger::Served { id, service } => {
+                self.fire::<()>(lua, "served", (Who(id), service.name()));
+            }
             Trigger::Gained { id, what } => {
                 self.fire::<()>(lua, "gained", (Who(id), what));
             }

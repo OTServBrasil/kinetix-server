@@ -41,3 +41,54 @@ to = 4
 2 = "Find the Herald of Fire in the depths of the Crimson Court and defeat him."
 3 = "The Herald of Fire is defeated. Tell Emiliana."
 4 = "Emiliana gave you a bunch of turnips for your help. Maybe the lonely ram on Targuna would like them."
+
+# What the island teaches, begun on arrival.
+[[missions]]
+number = 10557
+name = "Claim your daily reward"
+follows = "Targuna.Reward"
+from = 1
+to = 2
+[missions.texts]
+1 = "Go to the reward shrine in the depot of Targuna and use it to claim your daily reward."
+2 = "You claimed your first daily reward on Targuna. Come back every day for another one."
+
+[[missions]]
+number = 10558
+name = "Deposit gold"
+follows = "Targuna.Deposit"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to Adrian in the bank of Targuna and deposit some gold. Money in the bank is not lost when you die."
+2 = "You deposited gold in your bank account."
+
+[[missions]]
+number = 10559
+name = "Stash an item"
+follows = "Targuna.Stow"
+from = 1
+to = 2
+[missions.texts]
+1 = "Stand in front of a locker in the depot, pick an item of your backpack and choose to stow it."
+2 = "You stowed an item in your stash."
+
+[[missions]]
+number = 10560
+name = "Take an item from your stash"
+follows = "Targuna.Unstow"
+from = 1
+to = 2
+[missions.texts]
+1 = "Open a locker in the depot, look into your stash and take an item out of it."
+2 = "You took an item out of your stash."
+
+[[missions]]
+number = 10561
+name = "Withdraw gold from your account"
+follows = "Targuna.Withdraw"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to Adrian in the bank of Targuna and withdraw some gold from your account."
+2 = "You withdrew gold from your bank account."
