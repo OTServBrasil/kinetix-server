@@ -61,7 +61,7 @@ premium = { exercise = "durable" }
 | `exercise = "regular"` | A arma de treino da vocação. O cavaleiro recebe a da melhor perícia dele |
 | `prey_wildcards = 2` | Prey Wildcards |
 | `xp_boost_minutes = 60` | Mais tempo do XP Boost de 50% da loja, até 12 horas guardadas |
-| `item = { id = 3043, count = 5 }` | Um item, que não pode ser trocado |
+| `item = { id = 23375, count = 100 }` | Um item para usar direto do Store Inbox, como potions. Não serve para moedas, tokens nem equipamento: o jogador não consegue tirá-los de lá |
 | `decoration = 28675` | Um enfeite de casa, no kit |
 | `outfit = { male = 1444, female = 1445, addons = 3 }` | Uma roupa |
 | `mount = 111` | Uma montaria |
