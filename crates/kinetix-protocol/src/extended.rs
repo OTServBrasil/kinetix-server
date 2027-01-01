@@ -16,8 +16,9 @@ use crate::{
 /// The number under which a client says what it is, and hears that the others
 /// can be used.
 const HELLO: u8 = 0;
-/// What OTClient says it is.
-const NAME: &str = "OTCR";
+/// What the clients that understand these messages say they are: ours, and the
+/// OTClient that came before it.
+const NAMES: [&str; 2] = ["Kinetix", "OTCR"];
 /// What charms, imbuements and tiers did.
 const POWERS: u8 = 231;
 /// What favors the player.
@@ -43,7 +44,7 @@ impl ExtendedRequest {
         let number = reader.u8()?;
         let text = reader.text()?;
         Ok(match number {
-            HELLO if text == NAME => Self::Hello,
+            HELLO if NAMES.contains(&&*text) => Self::Hello,
             BONUSES => Self::Bonuses,
             GUILDS => match GuildRequest::read(&text) {
                 Some(request) => Self::Guild(Box::new(request)),
@@ -167,6 +168,7 @@ mod tests {
         use ExtendedRequest::{Bonuses, Hello, Unknown};
         let told = |request| Ok(ClientMessage::Extended(request));
         assert_eq!(asked(b"\x32\x00\x04\x00OTCR"), told(Hello));
+        assert_eq!(asked(b"\x32\x00\x07\x00Kinetix"), told(Hello));
         assert_eq!(asked(b"\x32\x00\x02\x00v8"), told(Unknown(0)));
         assert_eq!(asked(&[0x32, 232, 0, 0]), told(Bonuses));
         assert_eq!(asked(b"\x32\x01\x02\x00pt"), told(Unknown(1)));
