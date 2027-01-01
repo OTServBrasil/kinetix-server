@@ -32,7 +32,7 @@ local FIRST_MONK, OTHERS_LEARN = 9, 300
 
 for number, shrine in ipairs(shrines) do
 	on.use({
-		position = at(unpack(shrine.at)),
+		position = { at(unpack(shrine.at)), shrine.also_at and at(unpack(shrine.also_at)) },
 		run = function(use)
 			local player = use.player
 			light(use.item)

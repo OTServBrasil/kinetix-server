@@ -1,13 +1,32 @@
+local targuna = include("targuna")
+
+local TARGUNA = Position(31973, 31893, 6)
+
 npc("Captain Bluebear", {
 	job = "sailor",
 	outfit = { look = 129, head = 19, body = 69, legs = 125, feet = 50 },
-	says = { "Passages to Carlin, Ab'Dendriel, Edron, Venore, Port Hope, Liberty Bay, Yalahar, Roshamuul, Krailos, Oramond and Svargrond." },
+	says = { "Passages to Carlin, Ab'Dendriel, Edron, Venore, Port Hope, Liberty Bay, Yalahar, Roshamuul, Krailos, Oramond, Targuna and Svargrond." },
 	messages = {
 		greet = "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?",
 		farewell = "Good bye. Recommend us if you were satisfied with our service.",
 		walkaway = "Good bye then.",
 	},
 	answers = {
+		{
+			"targuna",
+			when = targuna.sails,
+			text = "Do you seek a passage to Targuna?",
+			yes = { travel = TARGUNA },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"targuna",
+			text = "Do you seek a passage to Targuna for |TRAVELCOST|?",
+			cost = 110,
+			discount = "postman",
+			yes = { travel = TARGUNA },
+			no = "We would like to serve you some time.",
+		},
 		{
 			"carlin",
 			text = "Do you seek a passage to Carlin for |TRAVELCOST|?",

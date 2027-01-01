@@ -86727,6 +86727,12 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="120"/>
 	</item>
+	<item fromid="53067" toid="53070" article="a" name="lizard statue"/>
+	<item id="53071" article="a" name="sand castle"/>
+	<item id="53073" article="a" name="bunch of turnips">
+		<attribute key="primarytype" value="quest items"/>
+		<attribute key="weight" value="100"/>
+	</item>
 	<item id="53074" article="an" name="adventurer backpack">
 		<attribute key="primarytype" value="containers"/>
 		<attribute key="containersize" value="22"/>
@@ -86840,6 +86846,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidsource" value="blood"/>
 	</item>
+	<item id="53095" article="a" name="mysterious slab with a flame"/>
+	<item id="53096" article="a" name="mysterious slab with a flame"/>
 	<item id="53098" article="a" name="dead pirate navigator">
 		<attribute key="containerSize" value="20"/>
 		<attribute key="decayTo" value="53104"/>
@@ -87016,6 +87024,15 @@ Granted by TibiaGoals.com"/>
 		<attribute key="decayTo" value="0"/>
 		<attribute key="duration" value="60"/>
 	</item>
+	<item id="53140" article="a" name="tortoise egg"/>
+	<item id="53141" article="a" name="empty nest"/>
+	<item fromid="53156" toid="53157" article="a" name="treasure chest"/>
+	<item id="53158" article="an" name="old treasure map">
+		<attribute key="primarytype" value="quest items"/>
+		<attribute key="description" value="It shows encrypted coordinates, someone related to Aragonia should take a look at it"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item fromid="53159" toid="53160" article="a" name="treasure chest"/>
 	<item id="53162" article="a" name="superior mana potion">
 		<attribute key="primarytype" value="liquids"/>
 		<attribute key="weight" value="310"/>
@@ -89009,6 +89026,8 @@ Granted by TibiaGoals.com"/>
 			<attribute key="slot" value="hand"/>
 		</attribute>
 	</item>
+	<item id="53439" article="a" name="ram"/>
+	<item id="53631" name="sand"/>
 	<item id="53695" article="a" name="lunar ascension orb">
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="1000"/>

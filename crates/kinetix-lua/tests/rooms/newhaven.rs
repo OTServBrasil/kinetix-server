@@ -19,7 +19,7 @@ fn at(x: u16, y: u16, z: u8) -> Position {
 }
 
 /// Someone new, on the islet of the temple.
-fn arrive() -> Game {
+pub(super) fn arrive() -> Game {
     let game = start_with_no_quests();
     let places = std::fs::read_to_string(common::content().join("world/otservbr-npc.xml"));
     let places = spawns::read(&places.unwrap()).unwrap();
@@ -41,7 +41,7 @@ fn arrive() -> Game {
 }
 
 impl Game {
-    fn act(&self, source: &str) {
+    pub(super) fn act(&self, source: &str) {
         self.fight(&format!("{HELPERS}{source}"));
     }
 
@@ -52,7 +52,7 @@ impl Game {
         self.engine.settle(self.now);
     }
 
-    fn talk_to(&mut self, near: Position, words: &[&str]) -> String {
+    pub(super) fn talk_to(&mut self, near: Position, words: &[&str]) -> String {
         let free = self.free_beside(near).unwrap();
         self.place(free);
         self.events();
@@ -71,7 +71,7 @@ impl Game {
         answers
     }
 
-    fn grow_to(&self, level: u32) {
+    pub(super) fn grow_to(&self, level: u32) {
         self.world
             .borrow_mut()
             .creature_mut(self.player)
@@ -205,6 +205,8 @@ fn the_village_gives_two_missions_and_a_way_out() {
     assert_eq!(gate(&mut game), 32_557);
     game.talk_to(anna, &["passage", "yes"]);
     game.act("assert(me:town() == 34) quest('Newhaven.Welcome', 2) assert(me:position():distance(world.town(34).temple) <= 1)");
+    // The ship is paid once.
+    game.act("me:hand(53167, 1)");
     game.talk_to(at(31_973, 31_892, 6), &["thais", "yes"]);
     game.act("is(32310, 32210, 6)");
     assert_eq!(complaints.take(), "");

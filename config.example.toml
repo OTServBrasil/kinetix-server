@@ -64,7 +64,7 @@ folder = "data"
 # One file or a list of them, in data/world; the later ones lie over the earlier.
 # What map editors write next to a map comes along by its name: for world.otbm,
 # world-monster.xml, world-npc.xml and world-house.xml.
-map = "otservbr.otbm"
+map = ["otservbr.otbm", "custom/morlas-cave.otbm"]
 
 # A page that shows how the server is doing: pace, players, memory and database,
 # with the last hour. It has no password, so it only works on the computer of

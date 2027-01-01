@@ -2551,6 +2551,15 @@ Goblins = 60861
 GoblinsKilled = 60862
 Book = 60863
 
+[quests.Targuna]
+Begun = 60869
+Lizards = 60870
+Treasure = 60871
+Pirates = 60872
+Eggs = 60873
+Heat = 60874
+Passage = 60875
+
 [quests.BanutaSecretTunnel]
 DeeperBanutaShortcut = 51680
 

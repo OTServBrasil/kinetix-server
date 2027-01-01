@@ -326,12 +326,15 @@ mod tests {
         config.rates.loot = f64::NAN;
         assert!(config.rates.check().is_err());
         assert!(!format!("{config:?}").contains(&config.database.password));
-        assert_eq!(config.data.map.len(), 1);
+        assert_eq!(config.data.map.len(), 2);
         config.start_paths_at(Path::new("/server"));
         assert_eq!(config.data.folder, Path::new("/server/data"));
         assert_eq!(
             config.data.maps().collect::<Vec<_>>(),
-            [Path::new("/server/data/world/otservbr.otbm")]
+            [
+                Path::new("/server/data/world/otservbr.otbm"),
+                Path::new("/server/data/world/custom/morlas-cave.otbm")
+            ]
         );
     }
 
@@ -380,7 +383,7 @@ mod tests {
     fn a_map_may_have_several_files() {
         let text = include_str!("../../../config.example.toml");
         let several = text.replace(
-            "map = \"otservbr.otbm\"",
+            "map = [\"otservbr.otbm\", \"custom/morlas-cave.otbm\"]",
             "map = [\"one.otbm\", \"two.otbm\"]",
         );
         let config: Config = toml::from_str(&several).unwrap();

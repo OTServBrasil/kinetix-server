@@ -1984,15 +1984,18 @@ fn medium_quests_do_the_rest() {
     // Shrines, telescope, treasures and the season of the horn.
     game.touch(32_082, 31_879, 5);
     game.is("U14_15.TheWayOfTheMonk.DawnportSecondShrine", 1);
-    game.begin("U14_15.TheWayOfTheMonk.ShrinesCount", 1);
-    game.run(
-        "local shrine = include('quests/merudri_shrines')[1].at
-        world.players()[1]:teleport(world.position(unpack(shrine)):offset(0, 1))",
-    );
-    game.engine.settle(game.now);
-    let beside = game.position();
-    game.pull(beside.x, beside.y - 1, beside.z);
-    game.is("U14_15.TheWayOfTheMonk.ShrinesCount", 2);
+    // The first one stands at two places.
+    for place in ["at", "also_at"] {
+        game.begin("U14_15.TheWayOfTheMonk.ShrinesCount", 1);
+        game.run(&format!(
+            "local shrine = include('quests/merudri_shrines')[1].{place}
+            world.players()[1]:teleport(world.position(unpack(shrine)):offset(0, 1))",
+        ));
+        game.engine.settle(game.now);
+        let beside = game.position();
+        game.pull(beside.x, beside.y - 1, beside.z);
+        game.is("U14_15.TheWayOfTheMonk.ShrinesCount", 2);
+    }
     let serpent = "U8_2.TheHuntForTheSeaSerpent.";
     game.begin(&format!("{serpent}QuestLine"), 1);
     game.place(cave);

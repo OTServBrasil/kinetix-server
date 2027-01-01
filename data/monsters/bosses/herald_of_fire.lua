@@ -19,23 +19,23 @@ monster("Herald of Fire", {
 		"Let me show you what real power feels like!",
 	},
 
-	loot = {
-		{ "platinum coin", chance = 86 }, -- ASSUMED(15.40): the chance
-		{ "gold coin", chance = 80, count = 100 }, -- ASSUMED(15.40): the chance
-		{ 52964, chance = 30 }, -- charred mask. ASSUMED(15.40): the chance
-		{ "pair of monk fists", chance = 12 }, -- ASSUMED(15.40): the chance
-		{ "lesser proficiency catalyst", chance = 12 }, -- ASSUMED(15.40): the chance
-		{ "small ruby", chance = 7.4 }, -- ASSUMED(15.40): the chance
-		{ "infernoid ember", chance = 6.9 }, -- ASSUMED(15.40): the chance
-		{ "mana potion", chance = 5.3, count = { 5, 5 } }, -- ASSUMED(15.40): the chance
-		{ "battle axe", chance = 5.2 }, -- ASSUMED(15.40): the chance
-		{ "battle hammer", chance = 5 }, -- ASSUMED(15.40): the chance
-		{ "ratana", chance = 4.6 }, -- ASSUMED(15.40): the chance
-		{ "moonlight rod", chance = 3.5 }, -- ASSUMED(15.40): the chance
-		{ "wand of dragonbreath", chance = 2 }, -- ASSUMED(15.40): the chance
-		{ "health potion", chance = 2, count = { 5, 5 } }, -- ASSUMED(15.40): the chance
-		{ 12600, chance = 1.1 }, -- coal. ASSUMED(15.40): the chance
-		{ "elvish bow", chance = 0.15 }, -- ASSUMED(15.40): the chance
+	loot = { -- of 2026, as players counted
+		{ "gold coin", count = { 25, 100 } },
+		{ "platinum coin" },
+		{ "small ruby", chance = 69 },
+		{ "infernoid ember", chance = 63 },
+		{ "health potion", chance = 56, count = { 5, 5 } },
+		{ "mana potion", chance = 55, count = { 5, 5 } },
+		{ 52964, chance = 27 }, -- charred mask
+		{ 12600, chance = 9.7 }, -- coal
+		{ "ratana", chance = 6.2 },
+		{ "moonlight rod", chance = 5.3 },
+		{ "pair of monk fists", chance = 5.3 },
+		{ "wand of dragonbreath", chance = 4.9 },
+		{ "battle axe", chance = 3.5 },
+		{ "elvish bow", chance = 3.5 },
+		{ "battle hammer", chance = 2.7 },
+		{ "lesser proficiency catalyst", chance = 1.8 },
 	},
 
 	resists = { physical = -10, energy = -5, earth = 10, fire = 30, ice = -10, holy = -10, death = 5 },

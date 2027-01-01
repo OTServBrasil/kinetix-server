@@ -12,7 +12,7 @@
 use std::{cell::RefCell, fs, fs::File, path::PathBuf, rc::Rc, sync::Arc};
 
 use kinetix_core::{Position, Spot};
-use kinetix_data::{atlas::Atlas, digging::Digging, items::ItemTypes, map::BaseMap};
+use kinetix_data::{atlas::Atlas, digging::Digging, items::ItemTypes, map::MapBuilder};
 use kinetix_game::{Creature, CreatureId, CreatureKind, GameEvent, Player, UseOn, UseOrder, World};
 use kinetix_lua::{Audience, Engine, Folders, Report, SharedWorld};
 
@@ -347,8 +347,15 @@ impl Game {
         let read = |path: &str| fs::read(content.join(path)).unwrap();
         let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
         types.apply_xml(&read("items/items.xml")).unwrap();
-        let map = File::open(content.join("world").join(name)).unwrap();
-        let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
+        let mut map = MapBuilder::new(&types);
+        // The cave of Morla is missing from the main map.
+        let cave = (name == "otservbr.otbm").then_some("custom/morlas-cave.otbm");
+        for part in [name].into_iter().chain(cave) {
+            let part = File::open(content.join("world").join(part)).unwrap();
+            map.read(part).unwrap();
+        }
+        let map = map.finish();
+        let mut world = World::new(map, types);
         world.number_items_from(1_000);
         world.digging = digging();
         for looks in ["mounts", "outfits", "familiars"] {

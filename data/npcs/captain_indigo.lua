@@ -1,6 +1,13 @@
--- ASSUMED(15.40): her outfit and that the first passage is free. Officially it
--- costs 5,000 gold or a sail pass, which the creatures of Targuna drop: they
--- are not on the map yet, and who comes from Newhaven would be stuck.
+local targuna = include("targuna")
+
+local AGREED, NOT_YET = targuna.passage({
+	word = "thais",
+	to = Position(32310, 32210, 6),
+	asks = "You want me to sail you to Thais?",
+	no = "I wish you a pleasant stay here then.",
+})
+
+-- ASSUMED(15.40): her outfit.
 npc("Captain Indigo", {
 	job = "sailor",
 	outfit = { look = 155, head = 114, body = 94, legs = 94, feet = 115 },
@@ -12,13 +19,8 @@ npc("Captain Indigo", {
 		walkaway = "Good bye.",
 	},
 	answers = {
-		{
-			"thais",
-			text = "You want me to sail you to Thais?",
-			cost = 0,
-			yes = { travel = Position(32310, 32210, 6) },
-			no = "I wish you a pleasant stay here then.",
-		},
+		AGREED,
+		NOT_YET,
 		{ "name", text = "My name is Captain Indigo from the Royal Tibia Line." },
 		{ "job", also = { "captain" }, text = "I'm the captain of this ship." },
 		{ "route", also = { "tibia" }, text = "The Royal Tibia Line connects all seaside towns of Tibia." },

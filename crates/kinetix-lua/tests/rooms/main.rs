@@ -47,6 +47,7 @@ mod secret_library;
 mod short_quests;
 mod soul_war;
 mod svargrond_arena;
+mod targuna;
 mod threatened_dreams;
 mod upper_roshamuul;
 mod world_changes;

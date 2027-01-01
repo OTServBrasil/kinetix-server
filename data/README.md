@@ -26,7 +26,7 @@ O mapa pode trazer junto, com o mesmo nome dele: `-monster.xml` (onde nascem os 
 Os mapas pequenos, usados por missões e eventos, já vêm nas pastas de `world/`. Os de `world/custom/` são áreas a mais e só entram se estiverem na configuração:
 
 ```toml
-map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm"]
+map = ["otservbr.otbm", "custom/morlas-cave.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm"]
 ```
 
 ## Créditos

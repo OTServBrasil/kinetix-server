@@ -4024,6 +4024,14 @@ grade = 1
 points = 2
 
 [[achievement]]
+number = 582
+name = "Castle Crasher"
+description = "Somebody will be terribly sad about your actions! Imagine how much time it took to build all those castles ...."
+grade = 1
+points = 1
+is_secret = true
+
+[[achievement]]
 number = 583
 name = "Stakeholder"
 description = "You have spent 70.000.000 gold overall to fund the Great Expedition. Congratulations for helping to make this dream come true!"

@@ -1,0 +1,43 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Targuna Quest"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "Targuna.Begun", at = 1 }
+
+# ASSUMED(15.40): the words of all of them. The names are official.
+[[missions]]
+number = 10554
+name = "An Ancient Enemy"
+follows = "Targuna.Lizards"
+from = 1
+to = 4
+[missions.texts]
+1 = "Lizzie found out that an ancient lizard group hides in the temple in the north of Targuna. Go down there and defeat the Lizard Commander."
+2 = "The Lizard Commander is defeated. Tell Lizzie."
+3 = "Lizzie thanked you. Report to Camilla, the mayor, in her office above the depot."
+4 = "You put an end to the ancient lizard clan of Targuna."
+
+[[missions]]
+number = 10555
+name = "A Long Lost Treasure"
+follows = "Targuna.Treasure"
+from = 1
+to = 4
+[missions.texts]
+1 = "Ride on Sterling's turtle to Aragonia. Kill 20 pirates (so far {Targuna.Pirates}) and collect 10 tortoise eggs (so far {Targuna.Eggs}). Then talk to Morla in the south of the island."
+2 = "Morla gave you an old treasure map. Bring it to Sterling on Targuna."
+3 = "Sterling marked a spot of Targuna on your map. Dig there with a shovel."
+4 = "You found the long lost treasure."
+
+[[missions]]
+number = 10556
+name = "Burning Heat"
+follows = "Targuna.Heat"
+from = 1
+to = 4
+[missions.texts]
+1 = "Walk through the portal above the house of Emiliana and talk to her on the other side."
+2 = "Find the Herald of Fire in the depths of the Crimson Court and defeat him."
+3 = "The Herald of Fire is defeated. Tell Emiliana."
+4 = "Emiliana gave you a bunch of turnips for your help. Maybe the lonely ram on Targuna would like them."

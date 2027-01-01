@@ -4,7 +4,9 @@
 -- The shrines of The Way of the Monk, in the order to visit them. The masters
 -- of the Merudri read their names here.
 return {
-	{ name = "Guidance", at = { 32454, 32292, 7 }, level = 6, item = 50267 },
+	-- On Targuna since 2026. The old one, south of Thais, is where the masters
+	-- still send to.
+	{ name = "Guidance", at = { 32454, 32292, 7 }, also_at = { 31931, 31866, 7 }, level = 6, item = 50267 },
 	{ name = "Tranquility", at = { 32323, 32380, 6 }, level = 20, item = 50271, experience = 2500 },
 	{ name = "Respect", at = { 32410, 31272, 3 }, level = 30, spell = "Mystic Repulse", experience = 5000 },
 	{ name = "Legacy", at = { 32610, 31634, 7 }, level = 40, item = 50269, experience = 10000 },
