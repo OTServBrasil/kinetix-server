@@ -6,6 +6,11 @@
 local towns = include("towns")
 local at = world.position
 
+-- "Welcome to the Main Continent", with the map of the world.
+-- ASSUMED(15.40): the official client has it, but does not tell that it is
+-- shown to who arrives on Targuna.
+local MAIN_CONTINENT = 13
+
 local newhaven = {
 	TOWN = towns.NEWHAVEN,
 	LEAVES_AT = 8, -- the level that opens the ferry house
@@ -46,6 +51,9 @@ function newhaven.leave(player, town)
 	end
 	player:teleport(world.town(town).temple)
 	world.effect(player:position(), "teleport")
+	if town == towns.TARGUNA then
+		player:show_lesson(MAIN_CONTINENT)
+	end
 end
 
 return newhaven

@@ -9,6 +9,7 @@ use kinetix_game::GameEvent;
 
 const PHYSICAL: &str = "COMBAT_PHYSICALDAMAGE";
 const CHOOSES: u8 = 0x6E;
+const SHOWS_LESSON: u8 = 0xDC;
 const HELPERS: &str = "
     local function is(x, y, z) assert(me:position() == at(x, y, z), tostring(me:position())) end
     local function has(kind, amount) assert(me:carries(kind) == amount, kind .. ' x' .. me:carries(kind)) end
@@ -62,9 +63,15 @@ impl Game {
             self.engine.settle(self.now);
             self.live(4_000);
             for event in self.events() {
-                if let GameEvent::Answered { text, .. } = event {
-                    answers.push_str(&text);
-                    answers.push(' ');
+                match event {
+                    GameEvent::Answered { text, .. } => {
+                        answers.push_str(&text);
+                        answers.push(' ');
+                    }
+                    GameEvent::Sent { message, .. } if message.first() == Some(&SHOWS_LESSON) => {
+                        answers.push_str(&format!("[lesson {}] ", message[1]));
+                    }
+                    _ => {}
                 }
             }
         }
@@ -203,12 +210,15 @@ fn the_village_gives_two_missions_and_a_way_out() {
     game.place(at(32_557, 32_497, 7));
     assert_eq!(gate(&mut game), 32_555);
     assert_eq!(gate(&mut game), 32_557);
-    game.talk_to(anna, &["passage", "yes"]);
+    // The client opens its map of the main continent.
+    let told = game.talk_to(anna, &["passage", "yes"]);
+    assert_eq!(told.matches("[lesson 13]").count(), 1, "{told}");
     game.act("assert(me:town() == 34) quest('Newhaven.Welcome', 2) assert(me:position():distance(world.town(34).temple) <= 1)");
     // The ship is paid once.
     game.act("me:hand(53167, 1)");
-    game.talk_to(at(31_973, 31_892, 6), &["thais", "yes"]);
+    let told = game.talk_to(at(31_973, 31_892, 6), &["thais", "yes"]);
     game.act("is(32310, 32210, 6)");
+    assert!(!told.contains("[lesson"), "{told}");
     assert_eq!(complaints.take(), "");
 }
 
