@@ -2564,6 +2564,7 @@ Deposit = 60877
 Stow = 60878
 Unstow = 60879
 Withdraw = 60880
+Welcomed = 60881
 
 [quests.BanutaSecretTunnel]
 DeeperBanutaShortcut = 51680

@@ -533,3 +533,26 @@ fn the_island_teaches_five_things() {
     lessons(&game, [2; 5]);
     assert_eq!(complaints.take(), "");
 }
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_place_of_the_treasure_welcomes_once() {
+    let game = settle_there(8);
+    let (complaints, _guard) = Complaints::listen();
+    let welcomes = |to: Position| {
+        game.events();
+        game.place(to);
+        let events = game.events().into_iter();
+        let shown = events.filter(|event| {
+            matches!(event, kinetix_game::GameEvent::Sent { message, .. } if message[..] == [0xDC, 13])
+        });
+        shown.count()
+    };
+    let (ship, spot) = (at(31_973, 31_893, 6), at(31_948, 31_923, 7));
+    assert_eq!(welcomes(ship), 0);
+    assert_eq!(welcomes(spot), 1);
+    assert_eq!(welcomes(ship), 0);
+    assert_eq!(welcomes(spot), 0);
+    game.act("quest('Targuna.Welcomed', 1)");
+    assert_eq!(complaints.take(), "");
+}

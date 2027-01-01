@@ -3,13 +3,8 @@
 
 -- Newhaven: the island where new characters choose what to be, and learn to
 -- fight before they sail away for good.
-local towns = include("towns")
+local targuna, towns = include("targuna"), include("towns")
 local at = world.position
-
--- "Welcome to the Main Continent", with the map of the world.
--- ASSUMED(15.40): the official client has it, but does not tell that it is
--- shown to who arrives on Targuna.
-local MAIN_CONTINENT = 13
 
 local newhaven = {
 	TOWN = towns.NEWHAVEN,
@@ -52,7 +47,8 @@ function newhaven.leave(player, town)
 	player:teleport(world.town(town).temple)
 	world.effect(player:position(), "teleport")
 	if town == towns.TARGUNA then
-		player:show_lesson(MAIN_CONTINENT)
+		-- ASSUMED(15.40): already at the landing.
+		targuna.welcome(player)
 	end
 end
 

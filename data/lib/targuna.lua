@@ -17,6 +17,7 @@ local targuna = {
 		unstow = "Targuna.Unstow",
 		withdraw = "Targuna.Withdraw",
 	},
+	WELCOMED = "Targuna.Welcomed", -- 1 once the client showed its welcome
 	PASSAGE = "Targuna.Passage", -- 1 once the ship takes it for good
 	PIRATES_WANTED = 20,
 	EGGS_WANTED = 10,
@@ -31,6 +32,18 @@ local targuna = {
 function targuna.begin(player, mission)
 	player:set_quest("Targuna.Begun", 1)
 	player:set_quest(mission, 1)
+end
+
+-- "Welcome to the Main Continent", with the map of the world, once.
+-- ASSUMED(15.40): that this is the illustrated message TibiaWiki tells of. It
+-- is the only window of the official client that fits.
+local MAIN_CONTINENT = 13
+
+function targuna.welcome(player)
+	if player:quest(targuna.WELCOMED) < 1 then
+		player:set_quest(targuna.WELCOMED, 1)
+		player:show_lesson(MAIN_CONTINENT)
+	end
 end
 
 -- The ship from Targuna to Thais: a sail pass, or else gold, opens it for

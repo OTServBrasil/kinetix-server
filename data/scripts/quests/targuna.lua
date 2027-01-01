@@ -123,6 +123,16 @@ tools.want("shovel", {
 	end,
 })
 
+-- Who came by ship is welcomed by the place of the treasure (TibiaWiki).
+-- ASSUMED(15.40): from how near.
+local BY_THE_SPOT = world.region({ areas = { { SPOT.x - 3, SPOT.y - 3, SPOT.x + 3, SPOT.y + 3, SPOT.z } } })
+
+BY_THE_SPOT:on_enter(function(creature)
+	if creature:is_player() then
+		targuna.welcome(creature)
+	end
+end)
+
 findings.add({
 	position = at(31944, 31924, 8),
 	quest = targuna.TREASURE, from = 3, to = 4,
